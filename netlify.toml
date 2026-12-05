@@ -1,9 +1,10 @@
 [build]
-  command = "npm run build"
+  command = "node scripts/apply-patches.mjs && npm run build"
   publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"
 
+# Next.js Runtime：让 App Router 的 SSR 与 /api/* 路由跑在 Netlify Functions 上
 [[plugins]]
   package = "@netlify/plugin-nextjs"
